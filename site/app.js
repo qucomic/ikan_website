@@ -12,6 +12,12 @@ menu?.addEventListener('click', () => {
   nav.classList.toggle('is-open', open);
 });
 nav?.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+function dismissOutsideMenu(event) {
+  if (menu?.getAttribute('aria-expanded') === 'true' &&
+      !menu.contains(event.target) && !nav.contains(event.target)) closeMenu();
+}
+document.addEventListener('pointerdown', dismissOutsideMenu);
+document.addEventListener('focusin', dismissOutsideMenu);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
     closeMenu(); menu.focus();
